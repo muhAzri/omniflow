@@ -1,0 +1,9 @@
+[package]
+name = "workflow-domain"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+omniflow-kernel.workspace = true
+uuid.workspace = true

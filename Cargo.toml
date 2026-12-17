@@ -5,6 +5,9 @@ members = [
     "crates/modules/identity/domain",
     "crates/modules/identity/application",
     "crates/modules/identity/infrastructure",
+    "crates/modules/workflow/domain",
+    "crates/modules/workflow/application",
+    "crates/modules/workflow/infrastructure",
 ]
 
 [workspace.package]

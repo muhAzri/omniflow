@@ -1,0 +1,15 @@
+[package]
+name = "workflow-application"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+workflow-domain.workspace = true
+omniflow-kernel.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+workflow-infrastructure.workspace = true
+tokio.workspace = true
