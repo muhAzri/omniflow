@@ -1,0 +1,18 @@
+[package]
+name = "identity-infrastructure"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+postgres = ["dep:sqlx"]
+
+[dependencies]
+identity-application.workspace = true
+identity-domain.workspace = true
+omniflow-kernel.workspace = true
+async-trait.workspace = true
+argon2.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+sqlx = { workspace = true, optional = true }

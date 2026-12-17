@@ -2,6 +2,9 @@
 resolver = "2"
 members = [
     "crates/shared/kernel",
+    "crates/modules/identity/domain",
+    "crates/modules/identity/application",
+    "crates/modules/identity/infrastructure",
 ]
 
 [workspace.package]
