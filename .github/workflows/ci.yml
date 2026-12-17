@@ -1,0 +1,45 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: >
+          cargo test
+          -p identity-domain -p identity-application
+          -p workflow-domain -p workflow-application
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: web,     os: ubuntu-latest,  platform: web,     targets: wasm32-unknown-unknown }
+          - { name: linux,   os: ubuntu-latest,  platform: desktop, targets: "" }
+          - { name: windows, os: windows-latest, platform: desktop, targets: "" }
+          - { name: macos,   os: macos-latest,   platform: desktop, targets: "" }
+          - { name: ios,     os: macos-latest,   platform: ios,     targets: aarch64-apple-ios-sim }
+          - { name: android, os: ubuntu-latest,  platform: android, targets: aarch64-linux-android }
+    name: build-${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.targets }}
+      - uses: Swatinem/rust-cache@v2
+      - if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+      - if: matrix.name == 'android'
+        run: echo "ANDROID_NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
+      - uses: cargo-bins/cargo-binstall@main
+      - run: cargo binstall -y dioxus-cli@0.7.10
+      - run: dx build --platform ${{ matrix.platform }}
+        working-directory: apps/omniflow
