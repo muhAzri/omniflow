@@ -1,0 +1,9 @@
+[package]
+name = "omniflow-kernel"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+uuid.workspace = true

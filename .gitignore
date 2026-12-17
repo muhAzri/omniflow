@@ -1,0 +1,24 @@
+# Hasil build Rust dan Dioxus (termasuk target/dx)
+target/
+dist/
+
+# Konfigurasi lokal dan rahasia
+.env
+.env.*
+!.env.example
+
+# Kunci penandatanganan Android dan iOS
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+# Log, file editor, dan file sistem
+*.log
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Cargo.lock sengaja di-commit: ini aplikasi, versi dependensi harus tetap.
