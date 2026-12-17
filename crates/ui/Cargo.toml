@@ -1,0 +1,13 @@
+[package]
+name = "omniflow-ui"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+server = ["dioxus/server", "omniflow-api/server"]
+
+[dependencies]
+dioxus.workspace = true
+omniflow-api.workspace = true
+omniflow-contracts.workspace = true

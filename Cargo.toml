@@ -1,7 +1,11 @@
 [workspace]
 resolver = "2"
 members = [
+    "apps/omniflow",
     "crates/shared/kernel",
+    "crates/contracts",
+    "crates/api",
+    "crates/ui",
     "crates/modules/identity/domain",
     "crates/modules/identity/application",
     "crates/modules/identity/infrastructure",

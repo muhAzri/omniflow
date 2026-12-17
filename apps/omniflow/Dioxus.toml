@@ -1,0 +1,9 @@
+[application]
+name = "omniflow"
+
+[web.app]
+title = "Omniflow"
+
+[bundle]
+identifier = "com.omniflow.app"
+publisher = "Omniflow"
